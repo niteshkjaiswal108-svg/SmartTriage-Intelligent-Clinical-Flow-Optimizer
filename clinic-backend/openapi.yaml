@@ -1,0 +1,45 @@
+openapi: 3.0.0
+info:
+  title: SmartTriage API
+  version: 1.0.0
+
+paths:
+  /api/patients:
+    post:
+      summary: Register new patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - age
+                - symptoms
+              properties:
+                name:
+                  type: string
+                age:
+                  type: integer
+                symptoms:
+                  type: string
+      responses:
+        201:
+          description: Patient registered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  patientId:
+                    type: string
+                  message:
+                    type: string
+
+                    /api/triage:
+                    post:
+                    summary: Run triage analysis
+                    responses:
+                    "200":
+                    description: Triage result
